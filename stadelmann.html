@@ -1,0 +1,2482 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stadelmann Group — Immobilier de Prestige</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================
+   CSS VARIABLES & RESET
+============================================ */
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-dark: #9A7A32;
+  --black: #0A0A0A;
+  --dark: #111111;
+  --dark2: #1A1A1A;
+  --dark3: #222222;
+  --white: #F5F0E8;
+  --white2: #EDE8DD;
+  --gray: #8A8A8A;
+  --gray2: #4A4A4A;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Montserrat', sans-serif;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: none;
+}
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+
+/* ============================================
+   CUSTOM CURSOR
+============================================ */
+.cursor {
+  width: 8px; height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s;
+}
+.cursor-ring {
+  width: 36px; height: 36px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: all 0.15s ease;
+  opacity: 0.6;
+}
+body:hover .cursor { opacity: 1; }
+
+/* ============================================
+   NOISE OVERLAY
+============================================ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9990;
+  opacity: 0.4;
+}
+
+/* ============================================
+   LOADER
+============================================ */
+#loader {
+  position: fixed;
+  inset: 0;
+  background: var(--black);
+  z-index: 9995;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+#loader.hidden { opacity: 0; visibility: hidden; }
+.loader-logo {
+  font-family: var(--font-serif);
+  font-size: 3rem;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  opacity: 0;
+  animation: loaderFade 0.8s ease 0.3s forwards;
+}
+.loader-line {
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  margin-top: 1.5rem;
+  animation: loaderLine 1.5s ease 0.8s forwards;
+}
+.loader-sub {
+  font-size: 0.65rem;
+  letter-spacing: 0.4em;
+  color: var(--gray);
+  margin-top: 1rem;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: loaderFade 0.8s ease 1.2s forwards;
+}
+@keyframes loaderFade { to { opacity: 1; } }
+@keyframes loaderLine { to { width: 200px; } }
+
+/* ============================================
+   NAVIGATION
+============================================ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 2rem 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.5s ease;
+}
+nav.scrolled {
+  background: rgba(10,10,10,0.95);
+  backdrop-filter: blur(20px);
+  padding: 1.2rem 4rem;
+  border-bottom: 1px solid rgba(201,168,76,0.1);
+}
+.nav-logo {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  color: var(--white);
+}
+.nav-logo span { color: var(--gold); }
+.nav-links {
+  display: flex;
+  gap: 3rem;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gray);
+  position: relative;
+  transition: color 0.3s;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(201,168,76,0.5);
+  padding: 0.7rem 1.8rem;
+  transition: all 0.3s ease;
+}
+.nav-cta:hover {
+  background: var(--gold);
+  color: var(--black);
+}
+
+/* ============================================
+   HERO
+============================================ */
+#hero {
+  height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 60% 40%, rgba(201,168,76,0.06) 0%, transparent 60%),
+    linear-gradient(160deg, #0A0A0A 0%, #111111 50%, #0D0D0D 100%);
+}
+.hero-lines {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.hero-lines::before {
+  content: '';
+  position: absolute;
+  top: -50%; right: 10%;
+  width: 1px;
+  height: 200%;
+  background: linear-gradient(to bottom, transparent, rgba(201,168,76,0.2), transparent);
+  animation: lineFloat 8s ease-in-out infinite;
+}
+.hero-lines::after {
+  content: '';
+  position: absolute;
+  top: -50%; right: 30%;
+  width: 1px;
+  height: 200%;
+  background: linear-gradient(to bottom, transparent, rgba(201,168,76,0.08), transparent);
+  animation: lineFloat 12s ease-in-out infinite reverse;
+}
+@keyframes lineFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-40px); }
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 4rem;
+  max-width: 900px;
+}
+.hero-eyebrow {
+  font-size: 0.65rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 2rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: heroReveal 0.8s ease 2.2s forwards;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+}
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(3.5rem, 8vw, 7.5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: heroReveal 1s ease 2.5s forwards;
+  color: var(--white);
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+.hero-title .line2 {
+  display: block;
+  padding-left: 3rem;
+}
+.hero-desc {
+  font-size: 0.85rem;
+  line-height: 1.9;
+  color: var(--gray);
+  margin-top: 2.5rem;
+  max-width: 450px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: heroReveal 0.8s ease 3s forwards;
+  letter-spacing: 0.05em;
+}
+.hero-btns {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: heroReveal 0.8s ease 3.3s forwards;
+}
+.btn-primary {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  padding: 1.1rem 3rem;
+  background: var(--gold);
+  color: var(--black);
+  font-weight: 600;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gold-light);
+  transform: translateX(-100%);
+  transition: transform 0.4s ease;
+}
+.btn-primary:hover::after { transform: translateX(0); }
+.btn-primary span { position: relative; z-index: 1; }
+.btn-outline {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  padding: 1.1rem 3rem;
+  border: 1px solid rgba(201,168,76,0.4);
+  color: var(--gold);
+  transition: all 0.3s ease;
+}
+.btn-outline:hover {
+  border-color: var(--gold);
+  background: rgba(201,168,76,0.05);
+}
+.hero-scroll {
+  position: absolute;
+  bottom: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  opacity: 0;
+  animation: heroReveal 0.8s ease 3.8s forwards;
+}
+.hero-scroll span {
+  font-size: 0.6rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gray2);
+}
+.scroll-line {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+.hero-stat-bar {
+  position: absolute;
+  right: 4rem;
+  bottom: 8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  opacity: 0;
+  animation: heroReveal 0.8s ease 3.5s forwards;
+}
+.hero-stat { text-align: right; }
+.hero-stat-num {
+  font-family: var(--font-serif);
+  font-size: 2.8rem;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+}
+.hero-stat-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-top: 0.3rem;
+}
+
+@keyframes heroReveal {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   SECTION COMMON
+============================================ */
+section { padding: 10rem 4rem; }
+.section-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.section-label::before {
+  content: '';
+  width: 30px;
+  height: 1px;
+  background: var(--gold);
+}
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--white);
+}
+.section-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+/* ============================================
+   ABOUT / MANIFESTO
+============================================ */
+#about {
+  background: var(--dark);
+  position: relative;
+  overflow: hidden;
+}
+#about::before {
+  content: 'STADELMANN';
+  position: absolute;
+  top: 50%;
+  left: -5%;
+  transform: translateY(-50%) rotate(-90deg);
+  font-family: var(--font-serif);
+  font-size: 15vw;
+  font-weight: 300;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(201,168,76,0.04);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8rem;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.about-visual {
+  position: relative;
+}
+.about-img-frame {
+  width: 100%;
+  padding-top: 130%;
+  background: var(--dark3);
+  position: relative;
+  overflow: hidden;
+}
+.about-img-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(201,168,76,0.1) 0%, transparent 60%);
+}
+.about-img-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1rem;
+}
+.about-img-placeholder svg {
+  width: 60px;
+  opacity: 0.15;
+}
+.about-img-label {
+  font-size: 0.55rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gray2);
+}
+.about-corner {
+  position: absolute;
+  bottom: -2rem;
+  right: -2rem;
+  width: 80px;
+  height: 80px;
+  border-right: 1px solid rgba(201,168,76,0.4);
+  border-bottom: 1px solid rgba(201,168,76,0.4);
+}
+.about-text {}
+.about-body {
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: var(--gray);
+  margin-top: 2.5rem;
+  letter-spacing: 0.03em;
+}
+.about-body strong { color: var(--white); font-weight: 400; }
+.about-features {
+  margin-top: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.about-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.feature-icon {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(201,168,76,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--gold);
+  font-size: 1rem;
+}
+.feature-title {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 0.4rem;
+}
+.feature-desc {
+  font-size: 0.8rem;
+  color: var(--gray);
+  line-height: 1.7;
+}
+
+/* ============================================
+   SERVICES
+============================================ */
+#services {
+  background: var(--black);
+  position: relative;
+}
+.services-header {
+  max-width: 600px;
+  margin-bottom: 5rem;
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: rgba(201,168,76,0.08);
+}
+.service-card {
+  background: var(--dark);
+  padding: 3.5rem 3rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s ease;
+  cursor: default;
+}
+.service-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s ease;
+}
+.service-card:hover { background: var(--dark2); }
+.service-card:hover::before { transform: scaleX(1); }
+.service-card:hover .service-num { color: var(--gold); }
+.service-num {
+  font-family: var(--font-serif);
+  font-size: 4rem;
+  font-weight: 300;
+  color: rgba(201,168,76,0.1);
+  line-height: 1;
+  transition: color 0.5s ease;
+  margin-bottom: 1.5rem;
+}
+.service-title {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-weight: 300;
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+.service-body {
+  font-size: 0.8rem;
+  color: var(--gray);
+  line-height: 1.9;
+  letter-spacing: 0.03em;
+}
+.service-arrow {
+  position: absolute;
+  bottom: 2.5rem;
+  right: 2.5rem;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(201,168,76,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  font-size: 0.9rem;
+  opacity: 0;
+  transform: translate(5px, 5px);
+  transition: all 0.3s ease;
+}
+.service-card:hover .service-arrow {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* ============================================
+   PROPERTIES FEATURED
+============================================ */
+#properties {
+  background: var(--dark);
+  position: relative;
+}
+.properties-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 5rem;
+}
+.properties-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 2px;
+  background: rgba(201,168,76,0.06);
+}
+.prop-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--dark3);
+}
+.prop-card.large { grid-row: span 2; }
+.prop-img {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  position: relative;
+  background: var(--dark3);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.prop-card.large .prop-img { min-height: 620px; }
+.prop-img-placeholder {
+  font-size: 0.55rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gray2);
+  text-align: center;
+}
+.prop-img svg {
+  width: 50px;
+  opacity: 0.1;
+}
+.prop-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2.5rem;
+  transform: translateY(20px);
+  transition: transform 0.5s ease;
+}
+.prop-card:hover .prop-overlay { transform: translateY(0); }
+.prop-tag {
+  font-size: 0.55rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.prop-tag::before {
+  content: '';
+  width: 20px;
+  height: 1px;
+  background: var(--gold);
+}
+.prop-title {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 300;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+}
+.prop-card.large .prop-title { font-size: 2.2rem; }
+.prop-price {
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--gold-light);
+}
+.prop-details {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 0.8rem;
+}
+.prop-detail {
+  font-size: 0.7rem;
+  color: var(--gray);
+  letter-spacing: 0.1em;
+}
+.prop-shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(201,168,76,0.05) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.prop-card:hover .prop-shine { opacity: 1; }
+
+/* ============================================
+   PROCESS
+============================================ */
+#process {
+  background: var(--black);
+}
+.process-header { margin-bottom: 6rem; }
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  position: relative;
+}
+.process-steps::before {
+  content: '';
+  position: absolute;
+  top: 2rem;
+  left: 12.5%;
+  right: 12.5%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold-dark), transparent);
+}
+.process-step {
+  padding: 0 2rem;
+  position: relative;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease;
+}
+.process-step.visible { opacity: 1; transform: translateY(0); }
+.step-dot {
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--gold);
+  background: var(--black);
+  border-radius: 50%;
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 1;
+}
+.step-dot::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+}
+.step-num {
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  color: var(--gold);
+  margin-bottom: 0.8rem;
+  letter-spacing: 0.1em;
+}
+.step-title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+.step-body {
+  font-size: 0.8rem;
+  color: var(--gray);
+  line-height: 1.8;
+}
+
+/* ============================================
+   STATS BANNER
+============================================ */
+#stats {
+  background: var(--dark2);
+  padding: 6rem 4rem;
+  border-top: 1px solid rgba(201,168,76,0.1);
+  border-bottom: 1px solid rgba(201,168,76,0.1);
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  background: rgba(201,168,76,0.08);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.stat-item {
+  background: var(--dark2);
+  padding: 3rem 2.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.stat-item::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 0;
+  background: rgba(201,168,76,0.03);
+  transition: height 0.5s ease;
+}
+.stat-item:hover::before { height: 100%; }
+.stat-number {
+  font-family: var(--font-serif);
+  font-size: 4rem;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+  display: block;
+}
+.stat-suffix {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  color: var(--gold-dark);
+}
+.stat-desc {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-top: 0.8rem;
+  display: block;
+}
+
+/* ============================================
+   AUTH / SPACE CLIENT
+============================================ */
+#auth-section {
+  background: var(--dark);
+  padding: 10rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+#auth-section::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 50%;
+  height: 100%;
+  background: radial-gradient(ellipse at 80% 50%, rgba(201,168,76,0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+.auth-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8rem;
+  align-items: start;
+}
+.auth-info {}
+.auth-info .section-title { margin-bottom: 2rem; }
+.auth-info p {
+  font-size: 0.85rem;
+  color: var(--gray);
+  line-height: 1.9;
+  margin-bottom: 1rem;
+  letter-spacing: 0.03em;
+}
+.auth-perks {
+  margin-top: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.auth-perk {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.8rem;
+  color: var(--gray);
+  letter-spacing: 0.05em;
+}
+.auth-perk::before {
+  content: '◆';
+  font-size: 0.4rem;
+  color: var(--gold);
+}
+.auth-box {
+  background: var(--dark3);
+  border: 1px solid rgba(201,168,76,0.12);
+  padding: 3.5rem;
+  position: relative;
+}
+.auth-box::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 2rem;
+  width: 60px;
+  height: 2px;
+  background: var(--gold);
+}
+.auth-tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.auth-tab {
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  padding: 0.8rem 1.5rem;
+  color: var(--gray);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: all 0.3s ease;
+  background: none;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+}
+.auth-tab.active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+.auth-form { display: none; }
+.auth-form.active { display: block; }
+.form-group {
+  margin-bottom: 1.5rem;
+}
+.form-label {
+  display: block;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 0.7rem;
+}
+.form-input {
+  width: 100%;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 0;
+  padding: 1rem 1.2rem;
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  transition: border-color 0.3s ease;
+  outline: none;
+}
+.form-input:focus { border-color: rgba(201,168,76,0.4); }
+.form-input::placeholder { color: var(--gray2); }
+.auth-submit {
+  width: 100%;
+  padding: 1.1rem;
+  background: var(--gold);
+  color: var(--black);
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+.auth-submit::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gold-light);
+  transform: translateX(-100%);
+  transition: transform 0.4s ease;
+}
+.auth-submit:hover::after { transform: translateX(0); }
+.auth-submit span { position: relative; z-index: 1; }
+.auth-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+.auth-message {
+  font-size: 0.75rem;
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  display: none;
+}
+.auth-message.success {
+  background: rgba(100,180,100,0.1);
+  border: 1px solid rgba(100,180,100,0.2);
+  color: #90d090;
+  display: block;
+}
+.auth-message.error {
+  background: rgba(220,80,80,0.1);
+  border: 1px solid rgba(220,80,80,0.2);
+  color: #e09090;
+  display: block;
+}
+
+/* User Dashboard */
+#user-dashboard { display: none; }
+.user-avatar {
+  width: 70px;
+  height: 70px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  margin: 0 auto 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  color: var(--gold);
+}
+.user-welcome {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+.user-email-disp {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--gray);
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+.logout-btn {
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gray2);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 0.7rem 2rem;
+  background: none;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: all 0.3s ease;
+  display: block;
+  margin: 0 auto 2rem;
+}
+.logout-btn:hover {
+  border-color: rgba(201,168,76,0.3);
+  color: var(--gold);
+}
+
+/* ============================================
+   MESSAGERIE CLIENT (dans user-dashboard)
+============================================ */
+.messaging-section {
+  border-top: 1px solid rgba(201,168,76,0.1);
+  padding-top: 2rem;
+  margin-top: 0.5rem;
+}
+.messaging-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+.messaging-label::before {
+  content: '';
+  width: 20px;
+  height: 1px;
+  background: var(--gold);
+}
+.msg-badge {
+  background: var(--gold);
+  color: var(--black);
+  font-size: 0.55rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  letter-spacing: 0.1em;
+  margin-left: auto;
+  display: none;
+}
+.msg-badge.active { display: inline-block; }
+
+/* Thread list */
+.thread-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 260px;
+  overflow-y: auto;
+  margin-bottom: 1.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201,168,76,0.2) transparent;
+}
+.thread-item {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.04);
+  padding: 1rem 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+.thread-item:hover { background: rgba(201,168,76,0.04); border-color: rgba(201,168,76,0.15); }
+.thread-item.unread { border-left: 2px solid var(--gold); }
+.thread-item.active-thread { background: rgba(201,168,76,0.06); border-color: rgba(201,168,76,0.2); }
+.thread-subject {
+  font-size: 0.75rem;
+  color: var(--white);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.3rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.thread-item.unread .thread-subject { color: var(--gold-light); }
+.thread-preview {
+  font-size: 0.7rem;
+  color: var(--gray);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.thread-time {
+  font-size: 0.6rem;
+  color: var(--gray2);
+  letter-spacing: 0.1em;
+  position: absolute;
+  top: 1rem;
+  right: 1.2rem;
+}
+.thread-empty {
+  font-size: 0.75rem;
+  color: var(--gray2);
+  text-align: center;
+  padding: 2rem;
+  letter-spacing: 0.1em;
+}
+
+/* Conversation view */
+.conversation-view {
+  display: none;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid rgba(201,168,76,0.1);
+  margin-bottom: 1.5rem;
+}
+.conversation-view.open { display: flex; }
+.conv-header {
+  background: rgba(201,168,76,0.05);
+  padding: 1rem 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid rgba(201,168,76,0.1);
+}
+.conv-back {
+  background: none;
+  border: none;
+  color: var(--gold);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  padding: 0;
+}
+.conv-subject {
+  font-size: 0.75rem;
+  color: var(--white);
+  letter-spacing: 0.1em;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.conv-messages {
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201,168,76,0.2) transparent;
+}
+.conv-msg {
+  max-width: 85%;
+  padding: 0.9rem 1.1rem;
+  position: relative;
+}
+.conv-msg.from-user {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  align-self: flex-end;
+  border-radius: 2px 0 2px 2px;
+}
+.conv-msg.from-admin {
+  background: rgba(201,168,76,0.08);
+  border: 1px solid rgba(201,168,76,0.15);
+  align-self: flex-start;
+  border-radius: 0 2px 2px 2px;
+  border-left: 2px solid var(--gold);
+}
+.conv-msg-author {
+  font-size: 0.58rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+.conv-msg.from-user .conv-msg-author { color: var(--gray2); }
+.conv-msg.from-admin .conv-msg-author { color: var(--gold); }
+.conv-msg-text {
+  font-size: 0.8rem;
+  color: var(--white);
+  line-height: 1.7;
+}
+.conv-msg-time {
+  font-size: 0.58rem;
+  color: var(--gray2);
+  margin-top: 0.4rem;
+  letter-spacing: 0.1em;
+}
+
+/* Reply box */
+.reply-box {
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding: 1rem;
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-end;
+}
+.reply-input {
+  flex: 1;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 0.8rem 1rem;
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 300;
+  resize: none;
+  height: 70px;
+  outline: none;
+  transition: border-color 0.3s;
+  scrollbar-width: thin;
+}
+.reply-input:focus { border-color: rgba(201,168,76,0.3); }
+.reply-input::placeholder { color: var(--gray2); }
+.reply-send {
+  background: var(--gold);
+  color: var(--black);
+  border: none;
+  padding: 0.8rem 1.2rem;
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s;
+  white-space: nowrap;
+  height: 70px;
+}
+.reply-send:hover { background: var(--gold-light); }
+.reply-send:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* New thread btn */
+.new-thread-btn {
+  width: 100%;
+  padding: 0.9rem;
+  background: transparent;
+  border: 1px solid rgba(201,168,76,0.25);
+  color: var(--gold);
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.new-thread-btn:hover { background: rgba(201,168,76,0.06); border-color: var(--gold); }
+
+/* New thread form */
+.new-thread-form {
+  display: none;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-top: 1rem;
+  padding: 1.2rem;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(201,168,76,0.1);
+}
+.new-thread-form.open { display: flex; }
+
+/* ============================================
+   CONTACT
+============================================ */
+#contact {
+  background: var(--black);
+  position: relative;
+  overflow: hidden;
+}
+#contact::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+.contact-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 8rem;
+  align-items: start;
+  position: relative;
+  z-index: 1;
+}
+.contact-info {}
+.contact-info .section-title { margin-bottom: 2.5rem; }
+.contact-info p {
+  font-size: 0.85rem;
+  color: var(--gray);
+  line-height: 1.9;
+  margin-bottom: 3rem;
+  letter-spacing: 0.03em;
+}
+.contact-details { display: flex; flex-direction: column; gap: 1.5rem; }
+.contact-detail {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+.contact-detail-icon {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(201,168,76,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  flex-shrink: 0;
+  font-size: 0.9rem;
+}
+.contact-detail-info {}
+.contact-detail-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gray2);
+  margin-bottom: 0.3rem;
+}
+.contact-detail-value {
+  font-size: 0.85rem;
+  color: var(--white);
+  letter-spacing: 0.05em;
+}
+.contact-form-box {
+  background: var(--dark);
+  border: 1px solid rgba(201,168,76,0.1);
+  padding: 4rem;
+  position: relative;
+}
+.contact-form-box::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 2rem;
+  width: 60px;
+  height: 2px;
+  background: var(--gold);
+}
+.contact-form .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+.contact-form textarea.form-input {
+  height: 130px;
+  resize: none;
+  font-family: var(--font-sans);
+}
+.contact-submit {
+  width: 100%;
+  padding: 1.2rem;
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+.contact-submit::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform: translateY(100%);
+  transition: transform 0.4s ease;
+}
+.contact-submit:hover { color: var(--black); }
+.contact-submit:hover::before { transform: translateY(0); }
+.contact-submit span { position: relative; z-index: 1; }
+
+/* ============================================
+   FOOTER
+============================================ */
+footer {
+  background: var(--dark);
+  padding: 5rem 4rem 2.5rem;
+  border-top: 1px solid rgba(201,168,76,0.1);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 5rem;
+  padding-bottom: 4rem;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.footer-brand {}
+.footer-logo {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+}
+.footer-logo span { color: var(--gold); }
+.footer-tagline {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gray2);
+  margin-bottom: 1.5rem;
+}
+.footer-brand p {
+  font-size: 0.8rem;
+  color: var(--gray);
+  line-height: 1.8;
+  max-width: 300px;
+}
+.footer-col-title {
+  font-size: 0.6rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+}
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  list-style: none;
+}
+.footer-links a {
+  font-size: 0.8rem;
+  color: var(--gray);
+  transition: color 0.3s ease;
+  letter-spacing: 0.05em;
+}
+.footer-links a:hover { color: var(--white); }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 2rem;
+}
+.footer-copy {
+  font-size: 0.7rem;
+  color: var(--gray2);
+  letter-spacing: 0.1em;
+}
+.footer-copy span { color: var(--gold); }
+.footer-socials {
+  display: flex;
+  gap: 1rem;
+}
+.social-link {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray);
+  font-size: 0.8rem;
+  transition: all 0.3s ease;
+}
+.social-link:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* ============================================
+   SCROLL REVEAL
+============================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.reveal.left { transform: translateX(-40px); }
+.reveal.right { transform: translateX(40px); }
+.reveal.visible {
+  opacity: 1;
+  transform: translate(0);
+}
+.reveal-d1 { transition-delay: 0.1s; }
+.reveal-d2 { transition-delay: 0.2s; }
+.reveal-d3 { transition-delay: 0.3s; }
+.reveal-d4 { transition-delay: 0.4s; }
+
+/* ============================================
+   NOTIFICATION TOAST
+============================================ */
+#toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  padding: 1rem 2rem;
+  background: var(--dark3);
+  border: 1px solid rgba(201,168,76,0.3);
+  border-left: 3px solid var(--gold);
+  color: var(--white);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  z-index: 9000;
+  transform: translateX(200%);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  max-width: 320px;
+}
+#toast.show { transform: translateX(0); }
+#toast.error { border-left-color: #e06060; }
+
+/* ============================================
+   MOBILE NAV TOGGLE
+============================================ */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 5px;
+}
+.nav-toggle span {
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--white);
+  transition: all 0.3s ease;
+}
+
+/* ============================================
+   RESPONSIVE
+============================================ */
+@media (max-width: 1100px) {
+  nav { padding: 1.5rem 2rem; }
+  section { padding: 7rem 2rem; }
+  .about-grid, .contact-wrapper, .auth-wrapper { grid-template-columns: 1fr; gap: 4rem; }
+  .services-grid, .process-steps { grid-template-columns: 1fr 1fr; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .properties-grid { grid-template-columns: 1fr; }
+  .prop-card.large { grid-row: span 1; }
+}
+@media (max-width: 768px) {
+  .nav-links, .nav-cta { display: none; }
+  .nav-toggle { display: flex; }
+  .hero-content { padding: 0 1.5rem; }
+  .hero-stat-bar { display: none; }
+  .services-grid, .process-steps { grid-template-columns: 1fr; }
+  .contact-form .form-row { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .hero-btns { flex-direction: column; gap: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">STADELMANN</div>
+  <div class="loader-line"></div>
+  <div class="loader-sub">Groupe Immobilier de Prestige</div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">STADELMANN <span>GROUP</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">Groupe</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#properties">Propriétés</a></li>
+    <li><a href="#process">Processus</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#auth-section" class="nav-cta">Espace Client</a>
+  <div class="nav-toggle" id="navToggle">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Investissement d'exception</div>
+    <h1 class="hero-title">
+      L'art de<br>
+      <em>l'investissement</em>
+      <span class="line2">immobilier</span>
+    </h1>
+    <p class="hero-desc">
+      Nous identifions, acquérons et valorisons les biens d'exception pour vous offrir des rendements supérieurs au marché. Une approche rigoureuse au service de votre patrimoine.
+    </p>
+    <div class="hero-btns">
+      <a href="#properties" class="btn-primary"><span>Voir les propriétés</span></a>
+      <a href="#contact" class="btn-outline">Nous contacter</a>
+    </div>
+  </div>
+  <div class="hero-stat-bar">
+    <div class="hero-stat">
+      <div class="hero-stat-num counter" data-target="150">0</div>
+      <div class="hero-stat-label">Transactions</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num counter" data-target="12">0</div>
+      <div class="hero-stat-label">Ans d'expertise</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">98%</div>
+      <div class="hero-stat-label">Satisfaction client</div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Découvrir</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal left">
+      <div class="about-img-frame">
+        <div class="about-img-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.5">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <div class="about-img-label">Image à ajouter</div>
+        </div>
+      </div>
+      <div class="about-corner"></div>
+    </div>
+    <div class="about-text reveal right">
+      <div class="section-label">Notre histoire</div>
+      <h2 class="section-title">Un groupe fondé sur<br><em>l'excellence</em></h2>
+      <p class="about-body">
+        <strong>Stadelmann Group</strong> est un acteur indépendant spécialisé dans l'acquisition et la valorisation de biens immobiliers de prestige. Notre modèle d'achat-revente repose sur une sélection rigoureuse, une expertise du marché et une vision patrimoniale long terme.
+      </p>
+      <p class="about-body">
+        Chaque propriété est sélectionnée pour son <strong>potentiel de valorisation exceptionnel</strong>. Nous ne nous contentons pas d'acheter — nous transformons, valorisons et optimisons chaque actif pour maximiser votre retour sur investissement.
+      </p>
+      <div class="about-features">
+        <div class="about-feature">
+          <div class="feature-icon">◆</div>
+          <div>
+            <div class="feature-title">Sélection exclusive</div>
+            <div class="feature-desc">Nous analysons des centaines de dossiers pour ne retenir que les opportunités à fort potentiel.</div>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="feature-icon">◆</div>
+          <div>
+            <div class="feature-title">Valorisation maximale</div>
+            <div class="feature-desc">Renovation, aménagement et optimisation pour dépasser les standards du marché.</div>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="feature-icon">◆</div>
+          <div>
+            <div class="feature-title">Réseau privilégié</div>
+            <div class="feature-desc">Un accès unique aux off-market et aux meilleures opportunités avant le grand public.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header reveal">
+    <div class="section-label">Ce que nous faisons</div>
+    <h2 class="section-title">Nos <em>services</em><br>d'investissement</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal reveal-d1">
+      <div class="service-num">01</div>
+      <div class="service-title">Achat & Revente</div>
+      <div class="service-body">Identification d'opportunités à fort potentiel, acquisition en dessous du marché et revente après valorisation avec des marges attractives.</div>
+      <div class="service-arrow">→</div>
+    </div>
+    <div class="service-card reveal reveal-d2">
+      <div class="service-num">02</div>
+      <div class="service-title">Investissement Patrimonial</div>
+      <div class="service-body">Accompagnement dans la constitution d'un patrimoine immobilier diversifié et performant, adapté à vos objectifs financiers.</div>
+      <div class="service-arrow">→</div>
+    </div>
+    <div class="service-card reveal reveal-d3">
+      <div class="service-num">03</div>
+      <div class="service-title">Valorisation & Rénovation</div>
+      <div class="service-body">Pilotage complet des travaux de rénovation et d'optimisation des espaces pour maximiser la valeur de chaque bien acquis.</div>
+      <div class="service-arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROPERTIES -->
+<section id="properties">
+  <div class="properties-header reveal">
+    <div>
+      <div class="section-label">Portfolio</div>
+      <h2 class="section-title">Propriétés <em>d'exception</em></h2>
+    </div>
+    <a href="#contact" class="btn-outline">Voir tout le portfolio</a>
+  </div>
+  <div class="properties-grid">
+    <div class="prop-card large">
+      <div class="prop-img">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.5" style="width:60px;opacity:0.08">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        </svg>
+        <div class="prop-img-placeholder">Image propriété à ajouter</div>
+      </div>
+      <div class="prop-shine"></div>
+      <div class="prop-overlay">
+        <div class="prop-tag">Propriété phare</div>
+        <div class="prop-title">Villa Contemporaine</div>
+        <div class="prop-price">Sur demande</div>
+        <div class="prop-details">
+          <span class="prop-detail">250 m²</span>
+          <span class="prop-detail">5 chambres</span>
+          <span class="prop-detail">Piscine</span>
+        </div>
+      </div>
+    </div>
+    <div class="prop-card">
+      <div class="prop-img" style="min-height:300px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.5" style="width:40px;opacity:0.08">
+          <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+        </svg>
+        <div class="prop-img-placeholder">Image à ajouter</div>
+      </div>
+      <div class="prop-shine"></div>
+      <div class="prop-overlay">
+        <div class="prop-tag">Appartement</div>
+        <div class="prop-title">Penthouse Haussmannien</div>
+        <div class="prop-price">Sur demande</div>
+      </div>
+    </div>
+    <div class="prop-card">
+      <div class="prop-img" style="min-height:300px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.5" style="width:40px;opacity:0.08">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        </svg>
+        <div class="prop-img-placeholder">Image à ajouter</div>
+      </div>
+      <div class="prop-shine"></div>
+      <div class="prop-overlay">
+        <div class="prop-tag">Maison de maître</div>
+        <div class="prop-title">Demeure de Caractère</div>
+        <div class="prop-price">Sur demande</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="process-header reveal">
+    <div class="section-label">Notre méthode</div>
+    <h2 class="section-title">Un processus<br><em>éprouvé</em></h2>
+  </div>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-dot"></div>
+      <div class="step-num">01 —</div>
+      <div class="step-title">Sourcing</div>
+      <div class="step-body">Détection des meilleures opportunités, souvent en off-market, grâce à notre réseau exclusif et nos outils d'analyse avancés.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-dot"></div>
+      <div class="step-num">02 —</div>
+      <div class="step-title">Analyse</div>
+      <div class="step-body">Étude approfondie de la rentabilité, des travaux nécessaires et des perspectives de valorisation à court et moyen terme.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-dot"></div>
+      <div class="step-num">03 —</div>
+      <div class="step-title">Valorisation</div>
+      <div class="step-body">Pilotage des travaux avec des artisans sélectionnés pour transformer chaque bien et dépasser les standards du marché.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-dot"></div>
+      <div class="step-num">04 —</div>
+      <div class="step-title">Cession</div>
+      <div class="step-body">Commercialisation stratégique auprès d'acquéreurs qualifiés pour optimiser le prix de vente et sécuriser la transaction.</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-item reveal reveal-d1">
+      <span class="stat-number counter" data-target="150">0</span>
+      <span class="stat-desc">Transactions réalisées</span>
+    </div>
+    <div class="stat-item reveal reveal-d2">
+      <span class="stat-number"><span class="counter" data-target="12">0</span></span>
+      <span class="stat-desc">Années d'expertise</span>
+    </div>
+    <div class="stat-item reveal reveal-d3">
+      <span class="stat-number"><span class="counter" data-target="35">0</span><span class="stat-suffix">%</span></span>
+      <span class="stat-desc">Rendement moyen</span>
+    </div>
+    <div class="stat-item reveal reveal-d4">
+      <span class="stat-number counter" data-target="98">0</span>
+      <span class="stat-desc">% Clients satisfaits</span>
+    </div>
+  </div>
+</section>
+
+<!-- AUTH / ESPACE CLIENT -->
+<section id="auth-section">
+  <div class="auth-wrapper">
+    <div class="auth-info reveal left">
+      <div class="section-label">Espace privé</div>
+      <h2 class="section-title">Accès <em>investisseurs</em></h2>
+      <p>Rejoignez notre cercle d'investisseurs privilégiés et accédez à des opportunités exclusives avant leur mise sur le marché.</p>
+      <p>Votre espace personnel vous permet de suivre vos investissements, consulter nos analyses de marché et être alerté en priorité des nouvelles acquisitions.</p>
+      <div class="auth-perks">
+        <div class="auth-perk">Accès aux off-market en avant-première</div>
+        <div class="auth-perk">Analyses de marché exclusives</div>
+        <div class="auth-perk">Suivi personnalisé de vos investissements</div>
+        <div class="auth-perk">Messagerie directe avec nos experts</div>
+        <div class="auth-perk">Alertes sur les nouvelles opportunités</div>
+      </div>
+    </div>
+    <div class="auth-box reveal right">
+      <!-- Auth Forms -->
+      <div id="auth-forms">
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-tab="login">Connexion</button>
+          <button class="auth-tab" data-tab="register">Créer un compte</button>
+        </div>
+        <!-- LOGIN -->
+        <div class="auth-form active" id="form-login">
+          <div class="form-group">
+            <label class="form-label">Adresse email</label>
+            <input type="email" class="form-input" id="login-email" placeholder="votre@email.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mot de passe</label>
+            <input type="password" class="form-input" id="login-password" placeholder="••••••••">
+          </div>
+          <button class="auth-submit" id="login-btn"><span>Se connecter</span></button>
+          <div class="auth-message" id="login-msg"></div>
+        </div>
+        <!-- REGISTER -->
+        <div class="auth-form" id="form-register">
+          <div class="form-group">
+            <label class="form-label">Prénom & Nom</label>
+            <input type="text" class="form-input" id="reg-name" placeholder="Gabriel Stadelmann">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Adresse email</label>
+            <input type="email" class="form-input" id="reg-email" placeholder="votre@email.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mot de passe</label>
+            <input type="password" class="form-input" id="reg-password" placeholder="Minimum 6 caractères">
+          </div>
+          <button class="auth-submit" id="register-btn"><span>Créer mon compte</span></button>
+          <div class="auth-message" id="register-msg"></div>
+        </div>
+      </div>
+
+      <!-- User Dashboard (shown when logged in) -->
+      <div id="user-dashboard">
+        <div class="user-avatar" id="user-avatar-initial">G</div>
+        <div class="user-welcome" id="user-welcome">Bienvenue</div>
+        <div class="user-email-disp" id="user-email-display"></div>
+        <button class="logout-btn" id="logout-btn">Se déconnecter</button>
+
+        <!-- MESSAGERIE -->
+        <div class="messaging-section">
+          <div class="messaging-label">
+            Messagerie
+            <span class="msg-badge" id="unread-badge">0</span>
+          </div>
+
+          <!-- Thread list -->
+          <div class="thread-list" id="thread-list">
+            <div class="thread-empty" id="thread-empty">Aucun message pour le moment.</div>
+          </div>
+
+          <!-- Conversation view -->
+          <div class="conversation-view" id="conv-view">
+            <div class="conv-header">
+              <button class="conv-back" id="conv-back">← Retour</button>
+              <div class="conv-subject" id="conv-subject-title"></div>
+            </div>
+            <div class="conv-messages" id="conv-messages"></div>
+            <div class="reply-box">
+              <textarea class="reply-input" id="reply-input" placeholder="Votre réponse..."></textarea>
+              <button class="reply-send" id="reply-send">Envoyer</button>
+            </div>
+          </div>
+
+          <!-- New thread -->
+          <button class="new-thread-btn" id="new-thread-btn">+ Nouveau message</button>
+          <div class="new-thread-form" id="new-thread-form">
+            <div class="form-group" style="margin-bottom:0">
+              <label class="form-label">Objet</label>
+              <input type="text" class="form-input" id="nt-subject" placeholder="Ex: Question sur un bien">
+            </div>
+            <div class="form-group" style="margin-bottom:0">
+              <label class="form-label">Message</label>
+              <textarea class="form-input" id="nt-message" style="height:80px;resize:none;font-family:var(--font-sans)" placeholder="Votre message..."></textarea>
+            </div>
+            <div style="display:flex;gap:0.8rem">
+              <button class="auth-submit" id="nt-send" style="flex:1;margin-top:0"><span>Envoyer</span></button>
+              <button class="logout-btn" id="nt-cancel" style="margin:0;flex-shrink:0">Annuler</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrapper">
+    <div class="contact-info reveal left">
+      <div class="section-label">Parlons-en</div>
+      <h2 class="section-title">Prenons <em>contact</em></h2>
+      <p>Vous avez un projet d'investissement ou souhaitez en savoir plus sur nos opportunités ? Notre équipe est disponible pour répondre à toutes vos questions et vous accompagner.</p>
+      <div class="contact-details">
+        <div class="contact-detail">
+          <div class="contact-detail-icon">✉</div>
+          <div class="contact-detail-info">
+            <div class="contact-detail-label">Email</div>
+            <div class="contact-detail-value">gabrielstadelmann7@gmail.com</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">◎</div>
+          <div class="contact-detail-info">
+            <div class="contact-detail-label">Localisation</div>
+            <div class="contact-detail-value">France & International</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">◈</div>
+          <div class="contact-detail-info">
+            <div class="contact-detail-label">Disponibilité</div>
+            <div class="contact-detail-value">Sur rendez-vous</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form-box reveal right">
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Prénom</label>
+            <input type="text" class="form-input" id="c-firstname" placeholder="Gabriel" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nom</label>
+            <input type="text" class="form-input" id="c-lastname" placeholder="Stadelmann" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" id="c-email" placeholder="votre@email.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Objet</label>
+          <input type="text" class="form-input" id="c-subject" placeholder="Projet d'investissement">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-input" id="c-message" placeholder="Décrivez votre projet ou votre demande..." required></textarea>
+        </div>
+        <button type="submit" class="contact-submit"><span>Envoyer le message →</span></button>
+        <div class="auth-message" id="contact-msg"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">STADELMANN <span>GROUP</span></div>
+      <div class="footer-tagline">Immobilier de Prestige</div>
+      <p>Spécialistes de l'achat-revente de biens immobiliers de prestige, nous accompagnons investisseurs et particuliers vers l'excellence patrimoniale.</p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Navigation</div>
+      <ul class="footer-links">
+        <li><a href="#about">Le Groupe</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#properties">Propriétés</a></li>
+        <li><a href="#process">Notre méthode</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Légal</div>
+      <ul class="footer-links">
+        <li><a href="#">Mentions légales</a></li>
+        <li><a href="#">Politique de confidentialité</a></li>
+        <li><a href="#">Conditions générales</a></li>
+        <li><a href="#">RGPD</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 <span>Stadelmann Group</span>. Tous droits réservés.</div>
+    <div class="footer-socials">
+      <a href="#" class="social-link">in</a>
+      <a href="#" class="social-link">ig</a>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-analytics.js";
+import {
+  getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+  signOut, onAuthStateChanged, updateProfile
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import {
+  getDatabase, ref, push, set, get, update, onValue, off, serverTimestamp, query, orderByChild
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBJHbHXMrZwwTcjmcmdmlpDqOc4oIeOHCc",
+  authDomain: "stadelmann-group.firebaseapp.com",
+  projectId: "stadelmann-group",
+  storageBucket: "stadelmann-group.firebasestorage.app",
+  messagingSenderId: "1064456400052",
+  appId: "1:1064456400052:web:402333ad0b2a220b37fbe1",
+  measurementId: "G-YYTN4NT5YS",
+  databaseURL: "https://stadelmann-group-default-rtdb.europe-west1.firebasedatabase.app"
+};
+
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
+const auth = getAuth(app);
+const db = getDatabase(app);
+
+// ----------- LOADER -----------
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('hidden'), 2200);
+});
+
+// ----------- CURSOR -----------
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX; mouseY = e.clientY;
+  cursor.style.left = mouseX + 'px'; cursor.style.top = mouseY + 'px';
+});
+function animateCursor() {
+  ringX += (mouseX - ringX) * 0.12; ringY += (mouseY - ringY) * 0.12;
+  cursorRing.style.left = ringX + 'px'; cursorRing.style.top = ringY + 'px';
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+document.querySelectorAll('a, button, .service-card, .prop-card').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursorRing.style.transform='translate(-50%,-50%) scale(2)'; cursorRing.style.opacity='0.3'; });
+  el.addEventListener('mouseleave', () => { cursorRing.style.transform='translate(-50%,-50%) scale(1)'; cursorRing.style.opacity='0.6'; });
+});
+
+// ----------- NAVBAR SCROLL -----------
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 80);
+});
+
+// ----------- SCROLL REVEAL -----------
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+const processObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.process-step').forEach((s, i) => {
+        setTimeout(() => s.classList.add('visible'), i * 150);
+      });
+    }
+  });
+}, { threshold: 0.1 });
+const ps = document.querySelector('#process');
+if (ps) processObserver.observe(ps);
+
+// ----------- COUNTER -----------
+const counterObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target, target = +el.dataset.target;
+      let start = 0;
+      const step = ts => {
+        if (!start) start = ts;
+        const prog = Math.min((ts - start) / 1800, 1);
+        el.textContent = Math.floor((1 - Math.pow(1 - prog, 3)) * target);
+        if (prog < 1) requestAnimationFrame(step); else el.textContent = target;
+      };
+      requestAnimationFrame(step);
+      counterObs.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.counter').forEach(c => counterObs.observe(c));
+
+// ----------- AUTH TABS -----------
+document.querySelectorAll('.auth-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('form-' + tab.dataset.tab).classList.add('active');
+  });
+});
+
+// ----------- TOAST -----------
+function showToast(msg, isError = false) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.className = isError ? 'error show' : 'show';
+  setTimeout(() => toast.classList.remove('show'), 4000);
+}
+function showMsg(id, msg, type) {
+  const el = document.getElementById(id);
+  el.textContent = msg; el.className = 'auth-message ' + type;
+}
+
+// ----------- MESSAGING STATE -----------
+let currentUser = null;
+let currentThreadId = null;
+let threadsListener = null;
+let convListener = null;
+
+// ----------- MESSAGING FUNCTIONS -----------
+function formatTime(ts) {
+  if (!ts) return '';
+  const d = new Date(ts);
+  const now = new Date();
+  const diff = now - d;
+  if (diff < 60000) return 'À l\'instant';
+  if (diff < 3600000) return Math.floor(diff / 60000) + 'min';
+  if (diff < 86400000) return d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0');
+  return d.getDate() + '/' + (d.getMonth() + 1);
+}
+
+function loadThreads(uid) {
+  const threadsRef = ref(db, 'threads');
+  if (threadsListener) off(threadsRef, 'value', threadsListener);
+  
+  threadsListener = onValue(threadsRef, snap => {
+    const data = snap.val();
+    const list = document.getElementById('thread-list');
+    const emptyEl = document.getElementById('thread-empty');
+    const badge = document.getElementById('unread-badge');
+    
+    let threads = [];
+    if (data) {
+      Object.entries(data).forEach(([id, t]) => {
+        if (t.userId === uid) threads.push({ id, ...t });
+      });
+      threads.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+    }
+    
+    // Count unread (admin replies not read)
+    const unread = threads.filter(t => t.hasAdminReply && !t.readByUser).length;
+    badge.textContent = unread;
+    badge.classList.toggle('active', unread > 0);
+    
+    // Clear existing items (keep empty msg)
+    list.innerHTML = '';
+    
+    if (threads.length === 0) {
+      list.innerHTML = '<div class="thread-empty" id="thread-empty">Aucun message pour le moment.</div>';
+      return;
+    }
+    
+    threads.forEach(t => {
+      const div = document.createElement('div');
+      div.className = 'thread-item' + (t.hasAdminReply && !t.readByUser ? ' unread' : '') + (t.id === currentThreadId ? ' active-thread' : '');
+      div.innerHTML = `
+        <div class="thread-time">${formatTime(t.updatedAt)}</div>
+        <div class="thread-subject">${t.subject || 'Sans objet'}</div>
+        <div class="thread-preview">${t.lastMessage || ''}</div>
+      `;
+      div.addEventListener('click', () => openThread(t.id, uid));
+      list.appendChild(div);
+    });
+  });
+}
+
+function openThread(threadId, uid) {
+  currentThreadId = threadId;
+  document.getElementById('thread-list').style.display = 'none';
+  document.getElementById('new-thread-btn').style.display = 'none';
+  document.getElementById('new-thread-form').classList.remove('open');
+  
+  const convView = document.getElementById('conv-view');
+  convView.classList.add('open');
+  
+  // Mark as read
+  update(ref(db, 'threads/' + threadId), { readByUser: true });
+  
+  // Load thread info
+  get(ref(db, 'threads/' + threadId)).then(snap => {
+    const t = snap.val();
+    document.getElementById('conv-subject-title').textContent = t?.subject || 'Conversation';
+  });
+  
+  // Listen to messages
+  const msgsRef = ref(db, 'threads/' + threadId + '/messages');
+  if (convListener) off(msgsRef, 'value', convListener);
+  
+  convListener = onValue(msgsRef, snap => {
+    const data = snap.val();
+    const container = document.getElementById('conv-messages');
+    container.innerHTML = '';
+    if (data) {
+      Object.values(data).sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0)).forEach(msg => {
+        const div = document.createElement('div');
+        div.className = 'conv-msg ' + (msg.from === 'admin' ? 'from-admin' : 'from-user');
+        div.innerHTML = `
+          <div class="conv-msg-author">${msg.from === 'admin' ? 'Stadelmann Group' : 'Vous'}</div>
+          <div class="conv-msg-text">${msg.text}</div>
+          <div class="conv-msg-time">${formatTime(msg.timestamp)}</div>
+        `;
+        container.appendChild(div);
+      });
+      container.scrollTop = container.scrollHeight;
+    }
+  });
+}
+
+function closeConv() {
+  currentThreadId = null;
+  document.getElementById('conv-view').classList.remove('open');
+  document.getElementById('thread-list').style.display = '';
+  document.getElementById('new-thread-btn').style.display = '';
+  if (convListener) {
+    // clean up
+    convListener = null;
+  }
+}
+
+async function sendReply(uid, userName) {
+  const input = document.getElementById('reply-input');
+  const text = input.value.trim();
+  if (!text || !currentThreadId) return;
+  const btn = document.getElementById('reply-send');
+  btn.disabled = true;
+  try {
+    const msgRef = ref(db, 'threads/' + currentThreadId + '/messages');
+    await push(msgRef, { from: 'user', text, timestamp: Date.now(), senderName: userName });
+    await update(ref(db, 'threads/' + currentThreadId), {
+      lastMessage: text, updatedAt: Date.now(), readByAdmin: false
+    });
+    input.value = '';
+  } catch (e) { showToast('Erreur envoi', true); }
+  finally { btn.disabled = false; }
+}
+
+async function createThread(uid, userName, userEmail) {
+  const subject = document.getElementById('nt-subject').value.trim();
+  const message = document.getElementById('nt-message').value.trim();
+  if (!subject || !message) { showToast('Veuillez remplir tous les champs.', true); return; }
+  const btn = document.getElementById('nt-send');
+  btn.disabled = true;
+  try {
+    const threadsRef = ref(db, 'threads');
+    const newRef = push(threadsRef);
+    await set(newRef, {
+      userId: uid, userName, userEmail, subject,
+      lastMessage: message, createdAt: Date.now(), updatedAt: Date.now(),
+      readByAdmin: false, readByUser: true, hasAdminReply: false
+    });
+    await push(ref(db, 'threads/' + newRef.key + '/messages'), {
+      from: 'user', text: message, timestamp: Date.now(), senderName: userName
+    });
+    document.getElementById('nt-subject').value = '';
+    document.getElementById('nt-message').value = '';
+    document.getElementById('new-thread-form').classList.remove('open');
+    showToast('Message envoyé à Stadelmann Group.');
+    openThread(newRef.key, uid);
+  } catch (e) { showToast('Erreur lors de l\'envoi.', true); }
+  finally { btn.disabled = false; }
+}
+
+// ----------- AUTH STATE -----------
+function updateAuthUI(user) {
+  const forms = document.getElementById('auth-forms');
+  const dashboard = document.getElementById('user-dashboard');
+  if (user) {
+    currentUser = user;
+    forms.style.display = 'none';
+    dashboard.style.display = 'block';
+    const name = user.displayName || user.email;
+    document.getElementById('user-avatar-initial').textContent = name.charAt(0).toUpperCase();
+    document.getElementById('user-welcome').textContent = 'Bienvenue, ' + (user.displayName || 'Investisseur');
+    document.getElementById('user-email-display').textContent = user.email;
+    loadThreads(user.uid);
+  } else {
+    currentUser = null;
+    forms.style.display = 'block';
+    dashboard.style.display = 'none';
+    closeConv();
+  }
+}
+
+onAuthStateChanged(auth, user => updateAuthUI(user));
+
+// ----------- REGISTER -----------
+document.getElementById('register-btn').addEventListener('click', async () => {
+  const name = document.getElementById('reg-name').value.trim();
+  const email = document.getElementById('reg-email').value.trim();
+  const pass = document.getElementById('reg-password').value;
+  if (!name || !email || !pass) { showMsg('register-msg', 'Veuillez remplir tous les champs.', 'error'); return; }
+  if (pass.length < 6) { showMsg('register-msg', 'Mot de passe trop court (minimum 6 caractères).', 'error'); return; }
+  const btn = document.getElementById('register-btn'); btn.disabled = true;
+  try {
+    const cred = await createUserWithEmailAndPassword(auth, email, pass);
+    await updateProfile(cred.user, { displayName: name });
+    await set(ref(db, 'users/' + cred.user.uid), { name, email, createdAt: serverTimestamp(), role: 'investor' });
+    showMsg('register-msg', 'Compte créé avec succès !', 'success');
+    showToast('Bienvenue dans l\'espace Stadelmann Group, ' + name + ' !');
+  } catch (e) {
+    const msgs = { 'auth/email-already-in-use': 'Cette adresse email est déjà utilisée.', 'auth/invalid-email': 'Adresse email invalide.', 'auth/weak-password': 'Mot de passe trop faible.' };
+    showMsg('register-msg', msgs[e.code] || 'Erreur: ' + e.message, 'error');
+  } finally { btn.disabled = false; }
+});
+
+// ----------- LOGIN -----------
+document.getElementById('login-btn').addEventListener('click', async () => {
+  const email = document.getElementById('login-email').value.trim();
+  const pass = document.getElementById('login-password').value;
+  if (!email || !pass) { showMsg('login-msg', 'Veuillez remplir tous les champs.', 'error'); return; }
+  const btn = document.getElementById('login-btn'); btn.disabled = true;
+  try {
+    await signInWithEmailAndPassword(auth, email, pass);
+    showToast('Connexion réussie. Bienvenue !');
+  } catch (e) {
+    const msgs = { 'auth/user-not-found': 'Aucun compte associé à cet email.', 'auth/wrong-password': 'Mot de passe incorrect.', 'auth/invalid-credential': 'Email ou mot de passe incorrect.', 'auth/too-many-requests': 'Trop de tentatives. Réessayez plus tard.' };
+    showMsg('login-msg', msgs[e.code] || 'Erreur: ' + e.message, 'error');
+  } finally { btn.disabled = false; }
+});
+
+// ----------- LOGOUT -----------
+document.getElementById('logout-btn').addEventListener('click', async () => {
+  await signOut(auth); showToast('Vous avez été déconnecté.');
+});
+
+// ----------- MESSAGING EVENTS -----------
+document.getElementById('conv-back').addEventListener('click', closeConv);
+
+document.getElementById('reply-send').addEventListener('click', () => {
+  if (currentUser) sendReply(currentUser.uid, currentUser.displayName || currentUser.email);
+});
+document.getElementById('reply-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    if (currentUser) sendReply(currentUser.uid, currentUser.displayName || currentUser.email);
+  }
+});
+
+document.getElementById('new-thread-btn').addEventListener('click', () => {
+  document.getElementById('new-thread-form').classList.toggle('open');
+});
+document.getElementById('nt-cancel').addEventListener('click', () => {
+  document.getElementById('new-thread-form').classList.remove('open');
+});
+document.getElementById('nt-send').addEventListener('click', () => {
+  if (currentUser) createThread(currentUser.uid, currentUser.displayName || currentUser.email, currentUser.email);
+});
+
+// ----------- CONTACT FORM -----------
+document.getElementById('contactForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const firstname = document.getElementById('c-firstname').value.trim();
+  const lastname = document.getElementById('c-lastname').value.trim();
+  const email = document.getElementById('c-email').value.trim();
+  const subject = document.getElementById('c-subject').value.trim();
+  const message = document.getElementById('c-message').value.trim();
+  if (!firstname || !email || !message) { showMsg('contact-msg', 'Veuillez remplir les champs obligatoires.', 'error'); return; }
+  const submitBtn = document.querySelector('.contact-submit');
+  submitBtn.disabled = true; submitBtn.querySelector('span').textContent = 'Envoi en cours...';
+  try {
+    await push(ref(db, 'messages'), {
+      firstname, lastname, email, subject, message,
+      timestamp: serverTimestamp(), status: 'unread', to: 'gabrielstadelmann7@gmail.com'
+    });
+    showMsg('contact-msg', 'Message envoyé avec succès ! Nous vous répondrons très rapidement.', 'success');
+    showToast('Message envoyé à Stadelmann Group.');
+    document.getElementById('contactForm').reset();
+  } catch (err) {
+    showMsg('contact-msg', 'Erreur lors de l\'envoi. Veuillez réessayer.', 'error');
+    showToast('Erreur lors de l\'envoi.', true);
+  } finally {
+    submitBtn.disabled = false; submitBtn.querySelector('span').textContent = 'Envoyer le message →';
+  }
+});
+</script>
+</body>
+</html>
